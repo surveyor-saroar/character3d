@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI -এর ভবিষ্যত — 9:16 Animation</title>
+  <title>AI -এর ভবিষ্যত — 9:16 Scene 1 & Morph Transition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -53,6 +53,31 @@
       pointer-events: none;
     }
 
+    /* সিন কন্টেইনার ও মরফ বাউন্স ট্রানজিশন */
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+    }
+
+    .scene-one.morph-out {
+      animation: morphBounceOut 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .scene-two {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.72);
+    }
+
+    .scene-two.morph-in {
+      pointer-events: auto;
+      animation: morphBounceIn 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
     /* সিন ১: উপরের টাইটেল */
     .scene-one-header {
       position: relative;
@@ -82,14 +107,16 @@
       animation: aiAppear 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
     }
 
-    /* "এর ভবিষ্যত" — ফ্রেমের প্রস্থের ~88%, সুইপ হলুদ হাইলাইট শব্দের ভেতরেই স্থির */
+    /* "এর ভবিষ্যত" — হলুদ হাইলাইট ওভারলের কর্নারে Border Radius */
     .future-phrase-box {
       position: relative;
       display: inline-block;
       width: 88%;
       text-align: center;
       line-height: 1.12;
-      padding: 2px 6px;
+      padding: 3px 10px;
+      border-radius: 14px;
+      overflow: hidden;
     }
 
     .future-phrase-text {
@@ -107,22 +134,23 @@
       inset: 0;
       z-index: 1;
       background: #facc15;
-      clip-path: inset(0 100% 0 0);
+      border-radius: 14px;
+      clip-path: inset(0 100% 0 0 round 14px);
       animation: sweepInsideText 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
       pointer-events: none;
     }
 
-    /* বামদিকে সারিবদ্ধভাবে ওপর থেকে নিচে নামা কার্ডগুলো (১৫% ছোট সাইজ) */
+    /* বামদিকে সারিবদ্ধভাবে ওপর থেকে নিচে নামা কার্ডগুলো */
     .left-cards-column {
       position: relative;
       z-index: 4;
-      width: 52%;
+      width: 54%;
       margin-left: 4.5%;
-      margin-top: 3.5%;
+      margin-top: 3%;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 7px;
+      gap: 6px;
       pointer-events: none;
     }
 
@@ -132,7 +160,7 @@
       padding: 4px 10px;
       box-shadow: 0 6px 16px rgba(0, 28, 66, 0.25);
       opacity: 0;
-      transform: translateY(-22px) scale(0.85);
+      transform: translateY(-20px) scale(0.85);
       transition:
         transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.36s ease,
@@ -149,26 +177,25 @@
       box-shadow: 0 8px 20px rgba(250, 204, 21, 0.45);
     }
 
-    /* প্রতিটি কার্ডের নিচে হালকা গ্রে ব্যাকগ্রাউন্ডে শব্দ */
     .card-word-bg {
       display: inline-block;
       background: #e5e7eb;
       color: #111827;
-      font-size: clamp(0.88rem, 3.2vw, 1.15rem);
+      font-size: clamp(0.84rem, 3vw, 1.1rem);
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.22;
       padding: 2px 8px;
       border-radius: 5px;
     }
 
-    /* 3D ক্যারেক্টার (মাথা, চোখ, হাত ও বিস্মিত অভিব্যক্তি) */
+    /* 3D ক্যারেক্টার */
     .character-layer {
       position: absolute;
       bottom: 0;
-      left: 52%;
+      left: 54%;
       transform: translateX(-50%);
       z-index: 3;
-      height: 54%;
+      height: 52%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -224,7 +251,30 @@
       transform: scale(1) rotate(-5deg);
     }
 
-    /* কন্ট্রোল বার */
+    /* সিন ২ স্টেজ কন্টেইনার (পরবর্তী কন্টেন্ট বসানোর জন্য প্রস্তুত) */
+    .scene-two-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* টাইমার ও কন্ট্রোল বার */
+    .scene-timer-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      background: rgba(15, 23, 42, 0.65);
+      color: #facc15;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
     .control-bar {
       position: absolute;
       bottom: 10px;
@@ -285,10 +335,48 @@
 
     @keyframes sweepInsideText {
       0% {
-        clip-path: inset(0 100% 0 0);
+        clip-path: inset(0 100% 0 0 round 14px);
       }
       100% {
-        clip-path: inset(0 0% 0 0);
+        clip-path: inset(0 0% 0 0 round 14px);
+      }
+    }
+
+    /* মরফ বাউন্স ট্রানজিশন কীফ্রেম */
+    @keyframes morphBounceOut {
+      0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0px);
+      }
+      30% {
+        opacity: 1;
+        transform: scale(1.06) translateY(-10px);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.68) translateY(24px);
+        filter: blur(6px);
+      }
+    }
+
+    @keyframes morphBounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.68) translateY(28px);
+        filter: blur(6px);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.05) translateY(-6px);
+        filter: blur(0px);
+      }
+      82% {
+        transform: scale(0.98) translateY(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
       }
     }
 
@@ -333,24 +421,35 @@
   <main class="reel-stage" id="reelStage">
     <canvas id="bgStyleCanvas" class="bg-style-canvas" aria-hidden="true"></canvas>
 
-    <!-- সিন ১: টাইটেল ও হলুদ সুইপ -->
-    <header class="scene-one-header">
-      <div class="ai-calligraphy">AI</div>
-      <div class="future-phrase-box">
-        <span class="sweep-highlight-overlay" aria-hidden="true"></span>
-        <h1 class="future-phrase-text">এর ভবিষ্যত</h1>
-      </div>
-    </header>
+    <!-- সিন ইন্ডিকেটর -->
+    <div class="scene-timer-pill" id="scenePill">সিন ১ (১০ সেকেন্ড)</div>
 
-    <!-- বামদিকে সারিবদ্ধভাবে ওপর থেকে নিচে নামা কার্ড ("কাজ" বাদ দেওয়া হয়েছে) -->
-    <section class="left-cards-column" id="leftCardsColumn" aria-label="বিষয়সমূহ">
-      <div class="mini-card"><span class="card-word-bg">ফ্রিল্যান্সিং</span></div>
-      <div class="mini-card"><span class="card-word-bg">ডিজাইন</span></div>
-      <div class="mini-card"><span class="card-word-bg">গ্রাফিক্স ডিজাইন</span></div>
-      <div class="mini-card"><span class="card-word-bg">ভিডিও এডিটিং</span></div>
-      <div class="mini-card"><span class="card-word-bg">কোডিং</span></div>
-      <div class="mini-card"><span class="card-word-bg">ডেটা বিশ্লেষণ</span></div>
-    </section>
+    <!-- সিন ১ -->
+    <div class="scene-layer scene-one" id="sceneOne">
+      <header class="scene-one-header">
+        <div class="ai-calligraphy">AI</div>
+        <div class="future-phrase-box">
+          <span class="sweep-highlight-overlay" aria-hidden="true"></span>
+          <h1 class="future-phrase-text">এর ভবিষ্যত</h1>
+        </div>
+      </header>
+
+      <!-- বামপাশের কার্ড সিকোয়েন্স: ফ্রিল্যান্সিং -> শিক্ষা -> ডিজাইন -> ... -->
+      <section class="left-cards-column" id="leftCardsColumn" aria-label="বিষয়সমূহ">
+        <div class="mini-card"><span class="card-word-bg">ফ্রিল্যান্সিং</span></div>
+        <div class="mini-card"><span class="card-word-bg">শিক্ষা</span></div>
+        <div class="mini-card"><span class="card-word-bg">ডিজাইন</span></div>
+        <div class="mini-card"><span class="card-word-bg">গ্রাফিক্স ডিজাইন</span></div>
+        <div class="mini-card"><span class="card-word-bg">ভিডিও এডিটিং</span></div>
+        <div class="mini-card"><span class="card-word-bg">কোডিং</span></div>
+        <div class="mini-card"><span class="card-word-bg">ডেটা বিশ্লেষণ</span></div>
+      </section>
+    </div>
+
+    <!-- সিন ২ (মরফ বাউন্স ট্রানজিশনের পর সক্রিয় হবে) -->
+    <div class="scene-layer scene-two" id="sceneTwo">
+      <div class="scene-two-stage" id="sceneTwoStage"></div>
+    </div>
 
     <!-- 3D ক্যারেক্টার -->
     <figure class="character-layer">
@@ -482,7 +581,10 @@
     drawBackgroundStyle();
     window.addEventListener('resize', drawBackgroundStyle);
 
-    // সিকোয়েন্সিয়াল কার্ড ড্রপ + ক্যারেক্টার মোশন + ভয়েস সিঙ্ক
+    // সিন ১ (১০ সেকেন্ড) + মরফ বাউন্স ট্রানজিশন লজিক
+    const sceneOne = document.getElementById('sceneOne');
+    const sceneTwo = document.getElementById('sceneTwo');
+    const scenePill = document.getElementById('scenePill');
     const miniCards = Array.from(document.querySelectorAll('.mini-card'));
     const characterRig = document.getElementById('characterRig');
     const shockTag = document.getElementById('shockTag');
@@ -491,7 +593,9 @@
     const hideBarBtn = document.getElementById('hideBarBtn');
     const controlBar = document.getElementById('controlBar');
 
-    const cardDelays = [1200, 2250, 3300, 4350, 5400, 6450];
+    // ১০ সেকেন্ডের ভেতর ৭টি কার্ডের সিকোয়েন্স টাইমিং
+    const cardDelays = [1350, 2450, 3550, 4650, 5750, 6850, 7950];
+    const SCENE_ONE_DURATION = 10000; // ১০ সেকেন্ড
     let timers = [];
 
     function clearTimersAndVoice() {
@@ -512,16 +616,30 @@
     function speakSequence() {
       if (!('speechSynthesis' in window)) return;
       const utter = new SpeechSynthesisUtterance(
-        'এআই-এর ভবিষ্যত। ফ্রিল্যান্সিং, ডিজাইন, গ্রাফিক্স ডিজাইন, ভিডিও এডিটিং, কোডিং এবং ডেটা বিশ্লেষণ।'
+        'এআই-এর ভবিষ্যত। ফ্রিল্যান্সিং, শিক্ষা, ডিজাইন, গ্রাফিক্স ডিজাইন, ভিডিও এডিটিং, কোডিং এবং ডেটা বিশ্লেষণ।'
       );
       utter.lang = 'bn-BD';
-      utter.rate = 1.0;
+      utter.rate = 0.98;
       utter.pitch = 1.06;
       window.speechSynthesis.speak(utter);
     }
 
     function startAnimation(withVoice = false) {
       clearTimersAndVoice();
+
+      // সিন ১ রিসেট
+      sceneOne.classList.remove('morph-out');
+      sceneTwo.classList.remove('morph-in');
+      scenePill.textContent = 'সিন ১ (১০ সেকেন্ড)';
+
+      const aiEl = sceneOne.querySelector('.ai-calligraphy');
+      const phraseEl = sceneOne.querySelector('.future-phrase-text');
+      const sweepEl = sceneOne.querySelector('.sweep-highlight-overlay');
+      [aiEl, phraseEl, sweepEl].forEach((el) => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
 
       miniCards.forEach((card) => card.classList.remove('visible', 'active-voice'));
       characterRig.classList.remove('speaking-active', 'react-shock');
@@ -549,11 +667,16 @@
         timers.push(timerId);
       });
 
+      // ঠিক ১০ সেকেন্ড পর মরফ বাউন্স ট্রানজিশন হয়ে সিন ২-এ যাবে
       timers.push(
         setTimeout(() => {
           miniCards.forEach((c) => c.classList.remove('active-voice'));
           characterRig.classList.remove('speaking-active');
-        }, 7600)
+          sceneOne.classList.add('morph-out');
+          sceneTwo.classList.add('morph-in');
+          scenePill.textContent = 'সিন ২';
+          triggerShock();
+        }, SCENE_ONE_DURATION)
       );
     }
 
@@ -562,6 +685,7 @@
     replayBtn.addEventListener('click', () => startAnimation(true));
     hideBarBtn.addEventListener('click', () => {
       controlBar.style.display = 'none';
+      scenePill.style.display = 'none';
     });
   </script>
 </body>
