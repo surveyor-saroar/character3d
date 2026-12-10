@@ -78,7 +78,7 @@
       animation: morphZoomBounceIn 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
-    /* সিন ১: উপরের টাইটেল */
+    /* সিন ১: উপরের টাইটেল (ফ্রেমের প্রস্থের ~55%) */
     .scene-one-header {
       position: relative;
       z-index: 4;
@@ -95,7 +95,7 @@
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-weight: 900;
-      font-size: clamp(2.2rem, 8.5vw, 3.6rem);
+      font-size: clamp(2rem, 7.5vw, 3.2rem);
       line-height: 1;
       letter-spacing: 0.04em;
       color: #ffffff;
@@ -110,10 +110,10 @@
     .future-phrase-box {
       position: relative;
       display: inline-block;
-      width: 88%;
+      width: 55%;
       text-align: center;
-      line-height: 1.12;
-      padding: 3px 10px;
+      line-height: 1.15;
+      padding: 4px 8px;
       border-radius: 14px;
       overflow: hidden;
     }
@@ -121,7 +121,7 @@
     .future-phrase-text {
       position: relative;
       z-index: 2;
-      font-size: clamp(2.1rem, 9vw, 3.8rem);
+      font-size: clamp(1.35rem, 5.4vw, 2.3rem);
       font-weight: 700;
       color: #0f172a;
       opacity: 0;
@@ -187,7 +187,7 @@
       border-radius: 5px;
     }
 
-    /* সিন ২: টাইটেল (ফ্রেমের প্রস্থের ~68%, পূর্বের টাইটেলের মতো হলুদ সুইপ ও বর্ডার রেডিয়াস) */
+    /* সিন ২: টাইটেল (ফ্রেমের প্রস্থের ~42%) */
     .scene-two-header {
       position: relative;
       z-index: 4;
@@ -202,10 +202,10 @@
     .scene-two-title-box {
       position: relative;
       display: inline-block;
-      width: 68%;
+      width: 42%;
       text-align: center;
-      line-height: 1.18;
-      padding: 6px 12px;
+      line-height: 1.2;
+      padding: 6px 10px;
       border-radius: 14px;
       overflow: hidden;
     }
@@ -213,7 +213,7 @@
     .scene-two-title-text {
       position: relative;
       z-index: 2;
-      font-size: clamp(1.35rem, 5.4vw, 2.35rem);
+      font-size: clamp(1.05rem, 4vw, 1.75rem);
       font-weight: 700;
       color: #0f172a;
       opacity: 0;
@@ -237,23 +237,25 @@
       animation: sweepInsideText 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
     }
 
-    /* 3D ক্যারেক্টার */
+    /* 3D ক্যারেক্টার — প্রতিটি সিনে নিচ থেকে ওপরে হালকা বাউন্স হয়ে উঠবে */
     .character-layer {
       position: absolute;
       bottom: 0;
       left: 54%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateY(105%);
       z-index: 3;
       height: 52%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       transform-origin: bottom center;
-      animation: characterBreath 3.2s ease-in-out infinite;
+      opacity: 0;
     }
 
-    .character-layer.scene-reenter {
-      animation: characterZoomBounceIn 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, characterBreath 3.2s ease-in-out 0.85s infinite;
+    .character-layer.bounce-up {
+      animation:
+        characterRiseBounce 0.78s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        characterBreath 3.2s ease-in-out 0.78s infinite;
     }
 
     .character-rig {
@@ -422,21 +424,23 @@
       }
     }
 
-    @keyframes characterZoomBounceIn {
+    /* নিচ থেকে ওপরে হালকা বাউন্স হয়ে উঠে আসা */
+    @keyframes characterRiseBounce {
       0% {
         opacity: 0;
-        transform: translateX(-50%) scale(0.55) translateY(24px);
+        transform: translateX(-50%) translateY(105%);
       }
-      62% {
+      65% {
         opacity: 1;
-        transform: translateX(-50%) scale(1.07) translateY(-6px);
+        transform: translateX(-50%) translateY(-16px);
       }
       84% {
-        transform: translateX(-50%) scale(0.98) translateY(2px);
+        opacity: 1;
+        transform: translateX(-50%) translateY(5px);
       }
       100% {
         opacity: 1;
-        transform: translateX(-50%) scale(1) translateY(0);
+        transform: translateX(-50%) translateY(0);
       }
     }
 
@@ -668,6 +672,12 @@
       }
     }
 
+    function triggerCharacterBounceUp() {
+      characterLayer.classList.remove('bounce-up');
+      void characterLayer.offsetWidth;
+      characterLayer.classList.add('bounce-up');
+    }
+
     function triggerShock() {
       characterRig.classList.remove('react-shock');
       void characterRig.offsetWidth;
@@ -689,7 +699,6 @@
 
       sceneOne.classList.remove('morph-out');
       sceneTwo.classList.remove('morph-zoom-in');
-      characterLayer.classList.remove('scene-reenter');
       scenePill.textContent = 'সিন ১ (১০ সেকেন্ড)';
 
       const animTargets = [
@@ -710,6 +719,9 @@
       characterRig.classList.remove('speaking-active', 'react-shock');
       shockTag.classList.remove('show');
 
+      // সিন ১ চালু হওয়া মাত্র ক্যারেক্টার নিচ থেকে ওপরে হালকা বাউন্স হয়ে উঠবে
+      triggerCharacterBounceUp();
+
       if (withVoice) {
         speakText(
           'এআই-এর ভবিষ্যত। ফ্রিল্যান্সিং, শিক্ষা, ডিজাইন, গ্রাফিক্স ডিজাইন, ভিডিও এডিটিং, কোডিং এবং ডেটা বিশ্লেষণ।'
@@ -720,7 +732,7 @@
         setTimeout(() => {
           triggerShock();
           characterRig.classList.add('speaking-active');
-        }, 700)
+        }, 750)
       );
 
       cardDelays.forEach((delay, index) => {
@@ -734,15 +746,14 @@
         timers.push(timerId);
       });
 
-      // ১০ সেকেন্ড পর মরফ বাউন্স ট্রানজিশন হয়ে মরফ জুম ইন বাউন্সে সিন ২ ও ক্যারেক্টার আসবে
+      // ১০ সেকেন্ড পর মরফ বাউন্স হয়ে সিন ২ আসবে এবং ক্যারেক্টার আবার নিচ থেকে ওপরে বাউন্স হয়ে উঠবে
       timers.push(
         setTimeout(() => {
           miniCards.forEach((c) => c.classList.remove('active-voice'));
           characterRig.classList.remove('speaking-active');
           sceneOne.classList.add('morph-out');
           sceneTwo.classList.add('morph-zoom-in');
-          void characterLayer.offsetWidth;
-          characterLayer.classList.add('scene-reenter');
+          triggerCharacterBounceUp();
           scenePill.textContent = 'সিন ২';
           triggerShock();
 
