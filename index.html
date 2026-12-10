@@ -21,7 +21,6 @@
     body {
       width: 100%;
       height: 100%;
-      background-color: #d1d5db;
       font-family: 'Hind Siliguri', sans-serif;
       color: #18181b;
       overflow: hidden;
@@ -31,10 +30,22 @@
       position: relative;
       width: 100vw;
       height: 100vh;
-      background-color: #d1d5db;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(56, 189, 248, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 75% 20%, rgba(14, 165, 233, 0.35) 0%, transparent 52%),
+        linear-gradient(135deg, #0088cc 0%, #009fe3 38%, #0066b2 72%, #003b73 100%);
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .bg-style-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
     .bg-wordmark {
@@ -75,10 +86,130 @@
 </head>
 <body>
   <main class="full-screen">
+    <canvas id="bgStyleCanvas" class="bg-style-canvas" aria-hidden="true"></canvas>
     <div class="bg-wordmark" aria-hidden="true">ভুল</div>
     <figure class="character-layer">
       <img src="character.png" alt="character" class="character-img" />
     </figure>
   </main>
+
+  <script>
+    const canvas = document.getElementById('bgStyleCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function drawBackgroundStyle() {
+      const dpr = window.devicePixelRatio || 1;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      // ডান-নিচের গাঢ় নেভি/রয়্যাল ব্লু আকার
+      ctx.save();
+      ctx.fillStyle = 'rgba(0, 48, 96, 0.42)';
+      ctx.beginPath();
+      ctx.moveTo(width * 0.45, height);
+      ctx.quadraticCurveTo(width * 0.72, height * 0.58, width, height * 0.38);
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // বাম-নিচের হালকা সাদা/সায়ান আভা ও ছোপ
+      ctx.save();
+      const leftGlow = ctx.createRadialGradient(
+        width * 0.12,
+        height * 0.88,
+        10,
+        width * 0.18,
+        height * 0.82,
+        Math.max(width, height) * 0.45
+      );
+      leftGlow.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+      leftGlow.addColorStop(0.45, 'rgba(125, 211, 252, 0.25)');
+      leftGlow.addColorStop(1, 'rgba(0, 136, 204, 0)');
+      ctx.fillStyle = leftGlow;
+      ctx.fillRect(0, 0, width, height);
+      ctx.restore();
+
+      // গ্রাঞ্জ স্প্ল্যাশ ও ব্লক প্যাটার্ন
+      let seed = 4219;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      }
+
+      for (let i = 0; i < 65; i++) {
+        const bx = rand() * width;
+        const by = rand() * height * 0.85;
+        const bw = 18 + rand() * 85;
+        const bh = 8 + rand() * 36;
+        ctx.fillStyle =
+          rand() > 0.5
+            ? `rgba(14, 165, 233, ${(0.08 + rand() * 0.16).toFixed(2)})`
+            : `rgba(2, 132, 199, ${(0.08 + rand() * 0.16).toFixed(2)})`;
+        ctx.fillRect(bx, by, bw, bh);
+      }
+
+      // হাফটোন ডট গ্রিড (ডান ও নিচের দিকে ঘনত্ব বেশি)
+      const spacing = 14;
+      for (let y = 0; y < height; y += spacing) {
+        for (let x = 0; x < width; x += spacing) {
+          const factorX = x / width;
+          const factorY = y / height;
+          const diag = (factorX * 0.65 + factorY * 0.55);
+
+          if (diag > 0.35) {
+            const radius = Math.min(5.2, Math.max(0.8, (diag - 0.35) * 6.5));
+            const isLightBottomLeft = factorX < 0.35 && factorY > 0.68;
+            ctx.fillStyle = isLightBottomLeft
+              ? `rgba(255, 255, 255, ${Math.min(0.75, (diag - 0.3) * 0.9).toFixed(2)})`
+              : `rgba(186, 230, 253, ${Math.min(0.32, (diag - 0.35) * 0.4).toFixed(2)})`;
+
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // কার্ভড ওয়েভ লাইন
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, height * 0.76);
+      ctx.bezierCurveTo(
+        width * 0.35,
+        height * 0.92,
+        width * 0.68,
+        height * 0.58,
+        width,
+        height * 0.72
+      );
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(width * 0.15, height);
+      ctx.bezierCurveTo(
+        width * 0.45,
+        height * 0.72,
+        width * 0.75,
+        height * 0.64,
+        width,
+        height * 0.82
+      );
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    drawBackgroundStyle();
+    window.addEventListener('resize', drawBackgroundStyle);
+  </script>
 </body>
 </html>
