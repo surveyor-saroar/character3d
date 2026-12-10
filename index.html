@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI -এর ভবিষ্যত — সিন ১ ও সিন ২</title>
+  <title>AI -এর ভবিষ্যত — 9:16 Scene 1 & Scene 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Playfair+Display:ital,wght@1,800;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Poppins:wght@800;900&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -78,65 +78,107 @@
       animation: morphZoomBounceIn 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
-    /* সিন ১: উপরের টাইটেল (ফ্রেমের প্রস্থের ~55%) */
-    .scene-one-header {
+    /* প্রতিটি সিনের ইউনিফাইড হেডার: উপর থেকে ঠিক ১ ইঞ্চি নিচে শুরু */
+    .unified-scene-header {
       position: relative;
       z-index: 4;
       width: 100%;
-      padding-top: 4.5%;
+      padding-top: 1in;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       text-align: center;
+      padding-left: 10px;
+      padding-right: 10px;
     }
 
-    .ai-calligraphy {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
+    /* প্রতিটি সিনের উপরে বোল্ড সাদা "AI" */
+    .ai-brand-mark {
+      font-family: 'Poppins', sans-serif;
       font-weight: 900;
-      font-size: clamp(2rem, 7.5vw, 3.2rem);
+      font-size: clamp(2rem, 7.2vw, 3.1rem);
       line-height: 1;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       color: #ffffff;
       text-shadow:
         0 4px 14px rgba(0, 20, 48, 0.45),
         0 0 18px rgba(255, 255, 255, 0.35);
       opacity: 0;
       transform: translateY(-14px) scale(0.92);
+    }
+
+    .scene-one.active-scene .ai-brand-mark,
+    .scene-two.morph-zoom-in .ai-brand-mark {
       animation: aiAppear 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
     }
 
-    .future-phrase-box {
+    /* সবসময় এক লাইনে টাইটেল */
+    .single-line-title {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.28em;
+      white-space: nowrap;
+      max-width: 94%;
+      font-weight: 700;
+      line-height: 1.2;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .scene-one .single-line-title {
+      font-size: clamp(1.35rem, 5.2vw, 2.25rem);
+    }
+
+    .scene-two .single-line-title {
+      font-size: clamp(1.08rem, 4.1vw, 1.75rem);
+    }
+
+    .scene-one.active-scene .single-line-title,
+    .scene-two.morph-zoom-in .single-line-title {
+      animation: titleLineReveal 0.48s ease 0.45s forwards;
+    }
+
+    .title-prefix {
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0, 24, 58, 0.45);
+    }
+
+    /* শেষের শব্দটি সুইপ হয়ে হলুদ হাইলাইট হবে */
+    .end-word-highlight {
       position: relative;
       display: inline-block;
-      width: 55%;
-      text-align: center;
-      line-height: 1.15;
-      padding: 4px 8px;
-      border-radius: 14px;
+      padding: 1px 10px;
+      border-radius: 10px;
       overflow: hidden;
+      z-index: 1;
     }
 
-    .future-phrase-text {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(1.35rem, 5.4vw, 2.3rem);
-      font-weight: 700;
-      color: #0f172a;
-      opacity: 0;
-      animation: phraseShow 0.4s ease 0.55s forwards;
-    }
-
-    .sweep-highlight-overlay {
+    .end-word-sweep {
       position: absolute;
       inset: 0;
-      z-index: 1;
       background: #facc15;
-      border-radius: 14px;
-      clip-path: inset(0 100% 0 0 round 14px);
-      animation: sweepInsideText 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
-      pointer-events: none;
+      border-radius: 10px;
+      clip-path: inset(0 100% 0 0 round 10px);
+      z-index: -1;
+    }
+
+    .end-word-text {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+      transition: color 0.35s ease;
+    }
+
+    .scene-one.active-scene .end-word-sweep,
+    .scene-two.morph-zoom-in .end-word-sweep {
+      animation: endWordSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+    }
+
+    .scene-one.active-scene .end-word-text,
+    .scene-two.morph-zoom-in .end-word-text {
+      animation: endWordInkFlip 0.4s ease 0.82s forwards;
     }
 
     /* সিন ১: বামদিকে সারিবদ্ধভাবে ওপর থেকে নিচে নামা কার্ডগুলো */
@@ -187,64 +229,24 @@
       border-radius: 5px;
     }
 
-    /* সিন ২: টাইটেল (ফ্রেমের প্রস্থের ~42%) */
-    .scene-two-header {
-      position: relative;
-      z-index: 4;
-      width: 100%;
-      padding-top: 7%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .scene-two-title-box {
-      position: relative;
-      display: inline-block;
-      width: 42%;
-      text-align: center;
-      line-height: 1.2;
-      padding: 6px 10px;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .scene-two-title-text {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(1.05rem, 4vw, 1.75rem);
-      font-weight: 700;
-      color: #0f172a;
-      opacity: 0;
-    }
-
-    .scene-two-sweep {
+    /* 3D ক্যারেক্টার বাউন্স কন্টেইনার — নিচের পা যাতে কোনোভাবেই দেখা না যায় সেভাবে লক করা */
+    .character-bottom-lock {
       position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: #facc15;
-      border-radius: 14px;
-      clip-path: inset(0 100% 0 0 round 14px);
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      z-index: 3;
+      overflow: hidden;
       pointer-events: none;
     }
 
-    .scene-two.morph-zoom-in .scene-two-title-text {
-      animation: phraseShow 0.4s ease 0.25s forwards;
-    }
-
-    .scene-two.morph-zoom-in .scene-two-sweep {
-      animation: sweepInsideText 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
-    }
-
-    /* 3D ক্যারেক্টার — প্রতিটি সিনে নিচ থেকে ওপরে হালকা বাউন্স হয়ে উঠবে */
     .character-layer {
       position: absolute;
-      bottom: 0;
+      bottom: -4%;
       left: 54%;
       transform: translateX(-50%) translateY(105%);
-      z-index: 3;
-      height: 52%;
+      height: 102%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -254,8 +256,8 @@
 
     .character-layer.bounce-up {
       animation:
-        characterRiseBounce 0.78s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
-        characterBreath 3.2s ease-in-out 0.78s infinite;
+        characterRiseBounceLocked 0.78s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        characterBreathLocked 3.2s ease-in-out 0.78s infinite;
     }
 
     .character-rig {
@@ -264,13 +266,14 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      transform-origin: 50% 80%;
+      transform-origin: 50% 85%;
     }
 
     .character-img {
       height: 100%;
       width: auto;
       object-fit: contain;
+      object-position: bottom center;
       user-select: none;
       -webkit-user-drag: none;
       filter: drop-shadow(0 14px 24px rgba(0, 20, 50, 0.42));
@@ -369,21 +372,32 @@
       }
     }
 
-    @keyframes phraseShow {
+    @keyframes titleLineReveal {
       0% {
         opacity: 0;
+        transform: translateY(8px);
       }
       100% {
         opacity: 1;
+        transform: translateY(0);
       }
     }
 
-    @keyframes sweepInsideText {
+    @keyframes endWordSweep {
       0% {
-        clip-path: inset(0 100% 0 0 round 14px);
+        clip-path: inset(0 100% 0 0 round 10px);
       }
       100% {
-        clip-path: inset(0 0% 0 0 round 14px);
+        clip-path: inset(0 0% 0 0 round 10px);
+      }
+    }
+
+    @keyframes endWordInkFlip {
+      0% {
+        color: #ffffff;
+      }
+      100% {
+        color: #0f172a;
       }
     }
 
@@ -424,19 +438,19 @@
       }
     }
 
-    /* নিচ থেকে ওপরে হালকা বাউন্স হয়ে উঠে আসা */
-    @keyframes characterRiseBounce {
+    /* নিচ থেকে ওপরে হালকা বাউন্স — নিচের পা যাতে কখনো না ওঠে সেভাবে সীমাবদ্ধ */
+    @keyframes characterRiseBounceLocked {
       0% {
         opacity: 0;
-        transform: translateX(-50%) translateY(105%);
+        transform: translateX(-50%) translateY(96%);
       }
       65% {
         opacity: 1;
-        transform: translateX(-50%) translateY(-16px);
+        transform: translateX(-50%) translateY(-8px);
       }
       84% {
         opacity: 1;
-        transform: translateX(-50%) translateY(5px);
+        transform: translateX(-50%) translateY(4px);
       }
       100% {
         opacity: 1;
@@ -444,12 +458,12 @@
       }
     }
 
-    @keyframes characterBreath {
+    @keyframes characterBreathLocked {
       0%, 100% {
         transform: translateX(-50%) translateY(0) scale(1);
       }
       50% {
-        transform: translateX(-50%) translateY(-4px) scale(1.01);
+        transform: translateX(-50%) translateY(-3px) scale(1.008);
       }
     }
 
@@ -458,13 +472,13 @@
         transform: rotate(0deg) scale(1);
       }
       25% {
-        transform: rotate(-3.5deg) translateY(-7px) scale(1.045);
+        transform: rotate(-3.2deg) translateY(-4px) scale(1.035);
       }
       55% {
-        transform: rotate(2.8deg) translateY(-3px) scale(1.03);
+        transform: rotate(2.6deg) translateY(-2px) scale(1.025);
       }
       80% {
-        transform: rotate(-1.5deg) scale(1.015);
+        transform: rotate(-1.4deg) scale(1.012);
       }
       100% {
         transform: rotate(0deg) scale(1);
@@ -473,10 +487,10 @@
 
     @keyframes headHandSync {
       0% {
-        transform: rotate(-1.6deg) translateY(0) scale(1.01);
+        transform: rotate(-1.5deg) translateY(0) scale(1.01);
       }
       100% {
-        transform: rotate(1.8deg) translateY(-3px) scale(1.025);
+        transform: rotate(1.6deg) translateY(-2px) scale(1.02);
       }
     }
   </style>
@@ -488,13 +502,16 @@
     <div class="scene-timer-pill" id="scenePill">সিন ১ (১০ সেকেন্ড)</div>
 
     <!-- সিন ১ -->
-    <div class="scene-layer scene-one" id="sceneOne">
-      <header class="scene-one-header">
-        <div class="ai-calligraphy">AI</div>
-        <div class="future-phrase-box">
-          <span class="sweep-highlight-overlay" aria-hidden="true"></span>
-          <h1 class="future-phrase-text">এর ভবিষ্যত</h1>
-        </div>
+    <div class="scene-layer scene-one active-scene" id="sceneOne">
+      <header class="unified-scene-header">
+        <div class="ai-brand-mark">AI</div>
+        <h1 class="single-line-title">
+          <span class="title-prefix">এর</span>
+          <span class="end-word-highlight">
+            <span class="end-word-sweep" aria-hidden="true"></span>
+            <span class="end-word-text">ভবিষ্যত</span>
+          </span>
+        </h1>
       </header>
 
       <section class="left-cards-column" id="leftCardsColumn" aria-label="বিষয়সমূহ">
@@ -510,21 +527,27 @@
 
     <!-- সিন ২ -->
     <div class="scene-layer scene-two" id="sceneTwo">
-      <header class="scene-two-header">
-        <div class="scene-two-title-box">
-          <span class="scene-two-sweep" aria-hidden="true"></span>
-          <h2 class="scene-two-title-text">পৃথিবী এখন এ আই’র দখল</h2>
-        </div>
+      <header class="unified-scene-header">
+        <div class="ai-brand-mark">AI</div>
+        <h2 class="single-line-title">
+          <span class="title-prefix">পৃথিবী এখন এ আই’র</span>
+          <span class="end-word-highlight">
+            <span class="end-word-sweep" aria-hidden="true"></span>
+            <span class="end-word-text">দখল</span>
+          </span>
+        </h2>
       </header>
     </div>
 
-    <!-- 3D ক্যারেক্টার -->
-    <figure class="character-layer" id="characterLayer">
-      <div class="character-rig" id="characterRig">
-        <img src="character.png" alt="বিস্মিত 3D ক্যারেক্টার" class="character-img" />
-        <div class="shock-tag" id="shockTag">অবাক!</div>
-      </div>
-    </figure>
+    <!-- 3D ক্যারেক্টার (নিচের পা লক করা যাতে বাউন্সের সময়ও পা দেখা না যায়) -->
+    <div class="character-bottom-lock">
+      <figure class="character-layer" id="characterLayer">
+        <div class="character-rig" id="characterRig">
+          <img src="character.png" alt="বিস্মিত 3D ক্যারেক্টার" class="character-img" />
+          <div class="shock-tag" id="shockTag">অবাক!</div>
+        </div>
+      </figure>
+    </div>
 
     <!-- কন্ট্রোল বার -->
     <div class="control-bar" id="controlBar">
@@ -697,29 +720,17 @@
     function startAnimation(withVoice = false) {
       clearTimersAndVoice();
 
-      sceneOne.classList.remove('morph-out');
+      sceneOne.classList.remove('morph-out', 'active-scene');
       sceneTwo.classList.remove('morph-zoom-in');
+      void sceneOne.offsetWidth;
+      sceneOne.classList.add('active-scene');
       scenePill.textContent = 'সিন ১ (১০ সেকেন্ড)';
-
-      const animTargets = [
-        sceneOne.querySelector('.ai-calligraphy'),
-        sceneOne.querySelector('.future-phrase-text'),
-        sceneOne.querySelector('.sweep-highlight-overlay'),
-        sceneTwo.querySelector('.scene-two-title-text'),
-        sceneTwo.querySelector('.scene-two-sweep')
-      ];
-
-      animTargets.forEach((el) => {
-        el.style.animation = 'none';
-        void el.offsetWidth;
-        el.style.animation = '';
-      });
 
       miniCards.forEach((card) => card.classList.remove('visible', 'active-voice'));
       characterRig.classList.remove('speaking-active', 'react-shock');
       shockTag.classList.remove('show');
 
-      // সিন ১ চালু হওয়া মাত্র ক্যারেক্টার নিচ থেকে ওপরে হালকা বাউন্স হয়ে উঠবে
+      // সিন ১ চালু হওয়া মাত্র ক্যারেক্টার নিচ থেকে ওপরে বাউন্স (পা লক করা)
       triggerCharacterBounceUp();
 
       if (withVoice) {
@@ -746,11 +757,12 @@
         timers.push(timerId);
       });
 
-      // ১০ সেকেন্ড পর মরফ বাউন্স হয়ে সিন ২ আসবে এবং ক্যারেক্টার আবার নিচ থেকে ওপরে বাউন্স হয়ে উঠবে
+      // ১০ সেকেন্ড পর মরফ বাউন্স হয়ে সিন ২ আসবে
       timers.push(
         setTimeout(() => {
           miniCards.forEach((c) => c.classList.remove('active-voice'));
           characterRig.classList.remove('speaking-active');
+          sceneOne.classList.remove('active-scene');
           sceneOne.classList.add('morph-out');
           sceneTwo.classList.add('morph-zoom-in');
           triggerCharacterBounceUp();
