@@ -12,11 +12,11 @@
   />
   <style>
     :root {
-      --bg-outer: #f8f9fa;
-      --bg-surface: #f3f4f6;
-      --dot-color: #e5e7eb;
-      --outline-color: rgba(244, 114, 182, 0.32);
-      --outline-fill: rgba(243, 198, 204, 0.14);
+      --bg-outer: #e5e7eb;
+      --bg-surface: #d1d5db;
+      --dot-color: #9ca3af;
+      --outline-color: rgba(244, 114, 182, 0.36);
+      --outline-fill: rgba(243, 198, 204, 0.16);
       --accent-red: #ef4444;
       --accent-red-dark: #dc2626;
       --charcoal: #18181b;
@@ -55,8 +55,8 @@
       background: linear-gradient(180deg, var(--bg-outer) 0%, var(--bg-surface) 100%);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 18px 45px rgba(24, 24, 27, 0.08);
-      border: 1px solid rgba(24, 24, 27, 0.06);
+      box-shadow: 0 18px 45px rgba(24, 24, 27, 0.12);
+      border: 1px solid rgba(24, 24, 27, 0.1);
     }
 
     /* হালকা ডট-গ্রিড লেয়ার */
@@ -66,10 +66,10 @@
       z-index: 1;
       background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
       background-size: 20px 20px;
-      opacity: 0.95;
+      opacity: 0.85;
     }
 
-    /* পেছনের বিশাল আউটলাইন বাংলা লেখা */
+    /* পেছনের আউটলাইন বাংলা লেখা (আরও ২৫% ছোট) */
     .bg-wordmark {
       position: absolute;
       top: 50%;
@@ -78,26 +78,26 @@
       transform: translate(-50%, -52%) scale(0.92);
       width: 95%;
       text-align: center;
-      font-size: clamp(5.5rem, 24vw, 13.5rem);
+      font-size: clamp(3.09rem, 13.5vw, 7.59rem);
       font-weight: 700;
       line-height: 0.95;
       letter-spacing: 0.02em;
       color: var(--outline-fill);
-      -webkit-text-stroke: 3px var(--outline-color);
+      -webkit-text-stroke: 2px var(--outline-color);
       user-select: none;
       pointer-events: none;
       opacity: 0;
       animation: wordmarkEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* ৩ডি ক্যারেক্টার লেয়ার */
+    /* ৩ডি ক্যারেক্টার লেয়ার (আরও ২৫% ছোট) */
     .character-layer {
       position: absolute;
       bottom: 0;
       left: 50%;
       z-index: 3;
       transform: translateX(-50%) translateY(28px) scale(0.96);
-      height: 91%;
+      height: 51%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -105,7 +105,7 @@
       animation:
         characterEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
         characterFloat 3.4s ease-in-out 0.95s infinite;
-      filter: drop-shadow(0 14px 24px rgba(24, 24, 27, 0.14));
+      filter: drop-shadow(0 14px 24px rgba(24, 24, 27, 0.18));
     }
 
     .character-img {
@@ -185,12 +185,12 @@
     }
 
     .btn-secondary {
-      background-color: #e4e4e7;
+      background-color: #cbd5e1;
       color: var(--charcoal);
     }
 
     .btn-secondary:hover {
-      background-color: #d4d4d8;
+      background-color: #94a3b8;
     }
   </style>
 </head>
@@ -204,7 +204,7 @@
       <!-- সূক্ষ্ম ডট-গ্রিড ব্যাকগ্রাউন্ড -->
       <div class="dot-grid" aria-hidden="true"></div>
 
-      <!-- ব্যাকগ্রাউন্ডের বড় আউটলাইন বাংলা লেখা -->
+      <!-- ব্যাকগ্রাউন্ডের আউটলাইন বাংলা লেখা -->
       <div class="bg-wordmark" id="bgWordmark" aria-hidden="true">
         ভুল?
       </div>
@@ -283,4 +283,4 @@
     toggleMotionBtn.addEventListener('click', togglePause);
   </script>
 </body>
-</html>
+</html
