@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Character Frame</title>
+  <title>AI -এর ভবিষ্যত — Animated Explainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Poppins:wght@800;900&display=swap"
+    rel="stylesheet"
+  />
   <style>
     * {
       box-sizing: border-box;
@@ -15,7 +21,9 @@
     body {
       width: 100%;
       height: 100%;
+      font-family: 'Hind Siliguri', sans-serif;
       overflow: hidden;
+      background: #003b73;
     }
 
     .full-screen {
@@ -27,8 +35,9 @@
         radial-gradient(circle at 75% 20%, rgba(14, 165, 233, 0.35) 0%, transparent 52%),
         linear-gradient(135deg, #0088cc 0%, #009fe3 38%, #0066b2 72%, #003b73 100%);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      overflow: hidden;
     }
 
     .bg-style-canvas {
@@ -40,16 +49,140 @@
       pointer-events: none;
     }
 
+    /* উপরের টাইটেল সেকশন */
+    .title-header {
+      position: relative;
+      z-index: 4;
+      width: 92vw;
+      max-width: 1100px;
+      margin-top: clamp(18px, 3.5vh, 36px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .ai-badge {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      text-shadow:
+        0 4px 18px rgba(0, 24, 56, 0.45),
+        0 0 24px rgba(255, 255, 255, 0.45);
+      opacity: 0;
+      transform: translateY(-20px) scale(0.9);
+      animation: aiPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    /* "এর ভবিষ্যত" — ফ্রেমের প্রস্থের ~88% ও সুইপ হলুদ হাইলাইট */
+    .future-title-wrap {
+      position: relative;
+      width: 88vw;
+      max-width: 980px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .yellow-sweep-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #facc15 0%, #fde047 50%, #eab308 100%);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(234, 179, 8, 0.38);
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: yellowSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+      z-index: 1;
+    }
+
+    .future-title-text {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(2.1rem, 5.6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      color: #0f172a;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: titleTextReveal 0.55s ease 0.65s forwards;
+    }
+
+    /* সিকোয়েন্সিয়াল কার্ড এরিয়া (উপরের লাইনের নিচে নিচে নামবে) */
+    .cards-stage {
+      position: relative;
+      z-index: 4;
+      width: 92vw;
+      max-width: 960px;
+      margin-top: clamp(14px, 2.5vh, 26px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(8px, 1.4vw, 14px);
+      pointer-events: none;
+    }
+
+    .word-card {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      border: 2px solid rgba(250, 204, 21, 0.9);
+      border-radius: 12px;
+      padding: clamp(7px, 1.1vh, 11px) clamp(14px, 2vw, 22px);
+      font-size: clamp(1rem, 2vw, 1.45rem);
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 32, 72, 0.28);
+      opacity: 0;
+      transform: translateY(-38px) scale(0.86);
+      transition:
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.42s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .word-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .word-card.active-voice {
+      background: #fef08a;
+      border-color: #ffffff;
+      transform: translateY(2px) scale(1.08);
+      box-shadow: 0 12px 28px rgba(250, 204, 21, 0.55);
+    }
+
+    /* 3D ক্যারেক্টার লেয়ার (মাথা, চোখ, হাত ও বিস্মিত ভঙ্গির অ্যানিমেশনসহ) */
     .character-layer {
       position: absolute;
-      bottom: 0;
+      bottom: -1%;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 1;
-      height: 64%;
+      z-index: 3;
+      height: 62%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
+      transform-origin: bottom center;
+      animation: characterIdleBreath 3.2s ease-in-out infinite;
+    }
+
+    .character-rig {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform-origin: 50% 82%;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .character-img {
@@ -58,18 +191,227 @@
       object-fit: contain;
       user-select: none;
       -webkit-user-drag: none;
+      filter: drop-shadow(0 16px 28px rgba(0, 24, 58, 0.42));
+    }
+
+    /* ক্যারেক্টারের মাথা/চোখ/হাত/বিস্মিত রিয়্যাকশন স্টেট */
+    .character-rig.react-shock {
+      animation: shockHeadHandMotion 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .character-rig.speaking-nod {
+      animation: headHandTalk 0.55s ease-in-out infinite alternate;
+    }
+
+    /* বিস্ময় ও রিয়্যাকশন হাইলাইট রিং (চোখ-মুখের কাছে সূক্ষ্ম এনার্জি ও এক্সপ্রেশন বুস্ট) */
+    .shock-badge {
+      position: absolute;
+      top: 12%;
+      right: 14%;
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: scale(0.5) rotate(-12deg);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .shock-badge.show {
+      opacity: 1;
+      transform: scale(1) rotate(-6deg);
+    }
+
+    /* নিচের সাবটাইটেল ও কন্ট্রোল বার (রেকর্ডিংয়ের সময় লুকানো যাবে) */
+    .voice-caption {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fef08a;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: clamp(0.95rem, 1.7vw, 1.2rem);
+      font-weight: 600;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .voice-caption.show {
+      opacity: 1;
+    }
+
+    .control-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .ctrl-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-play {
+      background: #facc15;
+      color: #0f172a;
+    }
+
+    .btn-replay {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .btn-hide {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    @keyframes aiPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-22px) scale(0.86);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes yellowSweep {
+      0% {
+        transform: scaleX(0);
+      }
+      100% {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes titleTextReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes characterIdleBreath {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+      50% {
+        transform: translateX(-50%) translateY(-5px) scale(1.012);
+      }
+    }
+
+    @keyframes shockHeadHandMotion {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      25% {
+        transform: rotate(-3.5deg) translateY(-8px) scale(1.045);
+      }
+      55% {
+        transform: rotate(2.8deg) translateY(-4px) scale(1.03);
+      }
+      80% {
+        transform: rotate(-1.5deg) scale(1.015);
+      }
+      100% {
+        transform: rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes headHandTalk {
+      0% {
+        transform: rotate(-1.6deg) translateY(0) scale(1.01);
+      }
+      100% {
+        transform: rotate(1.8deg) translateY(-4px) scale(1.025);
+      }
     }
   </style>
 </head>
 <body>
   <main class="full-screen">
     <canvas id="bgStyleCanvas" class="bg-style-canvas" aria-hidden="true"></canvas>
+
+    <!-- উপরের টাইটেল -->
+    <header class="title-header">
+      <div class="ai-badge">AI</div>
+      <div class="future-title-wrap">
+        <div class="yellow-sweep-bg" aria-hidden="true"></div>
+        <h1 class="future-title-text">এর ভবিষ্যত</h1>
+      </div>
+    </header>
+
+    <!-- সিকোয়েন্সিয়ালি নিচে নামা ছোট কার্ডগুলো -->
+    <section class="cards-stage" id="cardsStage" aria-label="AI ব্যবহারের ক্ষেত্রসমূহ">
+      <div class="word-card" data-step="0">ফ্রিল্যান্সিং</div>
+      <div class="word-card" data-step="1">ডিজাইন</div>
+      <div class="word-card" data-step="2">কাজ</div>
+      <div class="word-card" data-step="3">গ্রাফিক্স ডিজাইন</div>
+      <div class="word-card" data-step="4">ভিডিও এডিটিং</div>
+      <div class="word-card" data-step="5">কোডিং</div>
+      <div class="word-card" data-step="6">ডেটা বিশ্লেষণ</div>
+    </section>
+
+    <!-- মাঝখানে 3D ক্যারেক্টার কাটআউট ও রিয়্যাকশন -->
     <figure class="character-layer">
-      <img src="character.png" alt="character" class="character-img" />
+      <div class="character-rig" id="characterRig">
+        <img src="character.png" alt="বিস্মিত 3D ক্যারেক্টার" class="character-img" />
+        <div class="shock-badge" id="shockBadge">অবাক!</div>
+      </div>
     </figure>
+
+    <!-- ভয়েস সিঙ্ক ক্যাপশন -->
+    <div class="voice-caption" id="voiceCaption"></div>
+
+    <!-- কন্ট্রোল বার -->
+    <div class="control-bar" id="controlBar">
+      <button type="button" class="ctrl-btn btn-play" id="startBtn">প্লে + ভয়েস সিঙ্ক</button>
+      <button type="button" class="ctrl-btn btn-replay" id="replayBtn">আবার শুরু</button>
+      <button type="button" class="ctrl-btn btn-hide" id="hideUiBtn">কন্ট্রোল লুকান</button>
+    </div>
   </main>
 
   <script>
+    // ১. নীল হাফটোন ও ওয়েভ ব্যাকগ্রাউন্ড রেন্ডার
     const canvas = document.getElementById('bgStyleCanvas');
     const ctx = canvas.getContext('2d');
 
@@ -83,7 +425,6 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      // ডান-নিচের গাঢ় নেভি/রয়্যাল ব্লু আকার
       ctx.save();
       ctx.fillStyle = 'rgba(0, 48, 96, 0.42)';
       ctx.beginPath();
@@ -94,7 +435,6 @@
       ctx.fill();
       ctx.restore();
 
-      // বাম-নিচের হালকা সাদা/সায়ান আভা ও ছোপ
       ctx.save();
       const leftGlow = ctx.createRadialGradient(
         width * 0.12,
@@ -111,7 +451,6 @@
       ctx.fillRect(0, 0, width, height);
       ctx.restore();
 
-      // গ্রাঞ্জ স্প্ল্যাশ ও ব্লক প্যাটার্ন
       let seed = 4219;
       function rand() {
         seed = (seed * 1664525 + 1013904223) % 4294967296;
@@ -130,13 +469,12 @@
         ctx.fillRect(bx, by, bw, bh);
       }
 
-      // হাফটোন ডট গ্রিড (ডান ও নিচের দিকে ঘনত্ব বেশি)
       const spacing = 14;
       for (let y = 0; y < height; y += spacing) {
         for (let x = 0; x < width; x += spacing) {
           const factorX = x / width;
           const factorY = y / height;
-          const diag = (factorX * 0.65 + factorY * 0.55);
+          const diag = factorX * 0.65 + factorY * 0.55;
 
           if (diag > 0.35) {
             const radius = Math.min(5.2, Math.max(0.8, (diag - 0.35) * 6.5));
@@ -152,7 +490,6 @@
         }
       }
 
-      // কার্ভড ওয়েভ লাইন
       ctx.save();
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
       ctx.lineWidth = 2;
@@ -186,6 +523,112 @@
 
     drawBackgroundStyle();
     window.addEventListener('resize', drawBackgroundStyle);
+
+    // ২. সিকোয়েন্সিয়াল কার্ড ড্রপ + ক্যারেক্টার রিয়্যাকশন + ভয়েস সিঙ্ক
+    const cards = Array.from(document.querySelectorAll('.word-card'));
+    const characterRig = document.getElementById('characterRig');
+    const shockBadge = document.getElementById('shockBadge');
+    const voiceCaption = document.getElementById('voiceCaption');
+    const startBtn = document.getElementById('startBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const hideUiBtn = document.getElementById('hideUiBtn');
+    const controlBar = document.getElementById('controlBar');
+
+    const sequenceSteps = [
+      { text: 'ফ্রিল্যান্সিং', line: 'ফ্রিল্যান্সিংয়ের নতুন দিগন্ত খুলছে এআই...', delay: 1100 },
+      { text: 'ডিজাইন', line: 'ডিজাইনের কাজ হচ্ছে আরও দ্রুত ও নিখুঁত...', delay: 2300 },
+      { text: 'কাজ', line: 'প্রতিদিনের নানা কাজে বাড়ছে এআই-এর ব্যবহার...', delay: 3500 },
+      { text: 'গ্রাফিক্স ডিজাইন', line: 'গ্রাফিক্স ডিজাইনে আসছে অবিশ্বাস্য গতি...', delay: 4700 },
+      { text: 'ভিডিও এডিটিং', line: 'ভিডিও এডিটিং হচ্ছে চোখের পলকে...', delay: 5900 },
+      { text: 'কোডিং', line: 'কোডিং ও সফটওয়্যার তৈরিতে বড় পরিবর্তন...', delay: 7100 },
+      { text: 'ডেটা বিশ্লেষণ', line: 'ডেটা বিশ্লেষণে এআই দিচ্ছে নির্ভুল সিদ্ধান্ত!', delay: 8300 }
+    ];
+
+    let timers = [];
+
+    function clearAllTimers() {
+      timers.forEach((id) => clearTimeout(id));
+      timers = [];
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function triggerCharacterShock() {
+      characterRig.classList.remove('react-shock');
+      void characterRig.offsetWidth;
+      characterRig.classList.add('react-shock');
+      shockBadge.classList.add('show');
+    }
+
+    function speakBangla(sentence) {
+      if (!('speechSynthesis' in window)) return;
+      const utter = new SpeechSynthesisUtterance(sentence);
+      utter.lang = 'bn-BD';
+      utter.rate = 1.02;
+      utter.pitch = 1.08;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function runSequence(withVoice = true) {
+      clearAllTimers();
+
+      // রিসেট
+      cards.forEach((c) => c.classList.remove('visible', 'active-voice'));
+      characterRig.classList.remove('speaking-nod', 'react-shock');
+      shockBadge.classList.remove('show');
+      voiceCaption.textContent = 'এআই-এর ভবিষ্যৎ বদলে দিচ্ছে সবকিছু!';
+      voiceCaption.classList.add('show');
+
+      if (withVoice) {
+        speakBangla(
+          'এআই-এর ভবিষ্যৎ! ফ্রিল্যান্সিং, ডিজাইন, কাজ, গ্রাফিক্স ডিজাইন, ভিডিও এডিটিং, কোডিং এবং ডেটা বিশ্লেষণ।'
+        );
+      }
+
+      // টাইটেল সুইপের পরপরই ক্যারেক্টারের বিস্ময় রিয়্যাকশন
+      timers.push(
+        setTimeout(() => {
+          triggerCharacterShock();
+          characterRig.classList.add('speaking-nod');
+        }, 700)
+      );
+
+      // প্রতিটি কার্ড সিকোয়েন্স অনুযায়ী নিচে নামবে
+      sequenceSteps.forEach((step, idx) => {
+        const t = setTimeout(() => {
+          cards.forEach((c) => c.classList.remove('active-voice'));
+          const card = cards[idx];
+          if (card) {
+            card.classList.add('visible', 'active-voice');
+          }
+          voiceCaption.textContent = step.line;
+          triggerCharacterShock();
+        }, step.delay);
+        timers.push(t);
+      });
+
+      // সব কার্ড নামার পর স্থির অবস্থা
+      timers.push(
+        setTimeout(() => {
+          cards.forEach((c) => c.classList.remove('active-voice'));
+          characterRig.classList.remove('speaking-nod');
+          voiceCaption.textContent = 'AI -এর ভবিষ্যত: দক্ষতা ও প্রযুক্তির সমন্বয়';
+        }, 9800)
+      );
+    }
+
+    // পেজ লোড হলে অটো অ্যানিমেশন শুরু (ভয়েস ছাড়া, বাটনে ক্লিক করলে ভয়েসসহ চলবে)
+    window.addEventListener('load', () => {
+      runSequence(false);
+    });
+
+    startBtn.addEventListener('click', () => runSequence(true));
+    replayBtn.addEventListener('click', () => runSequence(true));
+
+    hideUiBtn.addEventListener('click', () => {
+      controlBar.style.display = 'none';
+    });
   </script>
 </body>
 </html>
