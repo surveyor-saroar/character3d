@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ভুল? — 3D Explainer Hook Frame</title>
+  <title>ভুল</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -11,276 +11,74 @@
     rel="stylesheet"
   />
   <style>
-    :root {
-      --bg-outer: #e5e7eb;
-      --bg-surface: #d1d5db;
-      --dot-color: #9ca3af;
-      --outline-color: rgba(244, 114, 182, 0.36);
-      --outline-fill: rgba(243, 198, 204, 0.16);
-      --accent-red: #ef4444;
-      --accent-red-dark: #dc2626;
-      --charcoal: #18181b;
-      --frame-size: min(92vw, 680px);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html,
     body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background-color: var(--bg-outer);
+      width: 100%;
+      height: 100%;
+      background-color: #d1d5db;
       font-family: 'Hind Siliguri', sans-serif;
-      color: var(--charcoal);
-      overflow-x: hidden;
-    }
-
-    .stage-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      padding: 16px;
-    }
-
-    /* ~1:1 বর্গাকার হুক ফ্রেম */
-    .hook-frame {
-      position: relative;
-      width: var(--frame-size);
-      aspect-ratio: 1 / 1;
-      background: linear-gradient(180deg, var(--bg-outer) 0%, var(--bg-surface) 100%);
-      border-radius: 20px;
+      color: #18181b;
       overflow: hidden;
-      box-shadow: 0 18px 45px rgba(24, 24, 27, 0.12);
-      border: 1px solid rgba(24, 24, 27, 0.1);
     }
 
-    /* হালকা ডট-গ্রিড লেয়ার */
-    .dot-grid {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
-      background-size: 20px 20px;
-      opacity: 0.85;
+    .full-screen {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background-color: #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* পেছনের আউটলাইন বাংলা লেখা (আরও ২৫% ছোট) */
     .bg-wordmark {
       position: absolute;
       top: 50%;
       left: 50%;
-      z-index: 2;
-      transform: translate(-50%, -52%) scale(0.92);
-      width: 95%;
-      text-align: center;
+      transform: translate(-50%, -52%);
+      z-index: 1;
       font-size: clamp(3.09rem, 13.5vw, 7.59rem);
       font-weight: 700;
       line-height: 0.95;
-      letter-spacing: 0.02em;
-      color: var(--outline-fill);
-      -webkit-text-stroke: 2px var(--outline-color);
+      color: rgba(243, 198, 204, 0.16);
+      -webkit-text-stroke: 2px rgba(244, 114, 182, 0.36);
       user-select: none;
       pointer-events: none;
-      opacity: 0;
-      animation: wordmarkEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* ৩ডি ক্যারেক্টার লেয়ার (আরও ২৫% ছোট) */
     .character-layer {
       position: absolute;
       bottom: 0;
       left: 50%;
-      z-index: 3;
-      transform: translateX(-50%) translateY(28px) scale(0.96);
+      transform: translateX(-50%);
+      z-index: 2;
       height: 51%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      opacity: 0;
-      animation:
-        characterEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
-        characterFloat 3.4s ease-in-out 0.95s infinite;
-      filter: drop-shadow(0 14px 24px rgba(24, 24, 27, 0.18));
     }
 
     .character-img {
       height: 100%;
       width: auto;
-      max-width: none;
       object-fit: contain;
       user-select: none;
       -webkit-user-drag: none;
     }
-
-    /* অ্যানিমেশন পজ অবস্থা */
-    .paused .bg-wordmark,
-    .paused .character-layer {
-      animation-play-state: paused;
-    }
-
-    @keyframes wordmarkEnter {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -48%) scale(0.88);
-      }
-      100% {
-        opacity: 1;
-        transform: translate(-50%, -52%) scale(1);
-      }
-    }
-
-    @keyframes characterEnter {
-      0% {
-        opacity: 0;
-        transform: translateX(-50%) translateY(34px) scale(0.95);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0) scale(1);
-      }
-    }
-
-    @keyframes characterFloat {
-      0%, 100% {
-        transform: translateX(-50%) translateY(0) scale(1);
-      }
-      50% {
-        transform: translateX(-50%) translateY(-6px) scale(1.008);
-      }
-    }
-
-    /* কন্ট্রোল বাটন */
-    .controls {
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn {
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background-color: var(--accent-red);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-red-dark);
-    }
-
-    .btn-secondary {
-      background-color: #cbd5e1;
-      color: var(--charcoal);
-    }
-
-    .btn-secondary:hover {
-      background-color: #94a3b8;
-    }
   </style>
 </head>
 <body>
-  <main class="stage-wrapper">
-    <section
-      class="hook-frame"
-      id="hookFrame"
-      aria-label="ভুল? ৩ডি এক্সপ্লেইনার হুক ফ্রেম"
-    >
-      <!-- সূক্ষ্ম ডট-গ্রিড ব্যাকগ্রাউন্ড -->
-      <div class="dot-grid" aria-hidden="true"></div>
-
-      <!-- ব্যাকগ্রাউন্ডের আউটলাইন বাংলা লেখা -->
-      <div class="bg-wordmark" id="bgWordmark" aria-hidden="true">
-        ভুল?
-      </div>
-
-      <!-- মাঝখানে ৩ডি ক্যারেক্টার কাটআউট -->
-      <figure class="character-layer" id="characterLayer">
-        <img
-          src="character.png"
-          alt="বিস্মিত ৩ডি ক্যারেক্টার থামানোর ভঙ্গিতে"
-          class="character-img"
-        />
-      </figure>
-    </section>
-
-    <!-- প্রিভিউ ও অ্যানিমেশন কন্ট্রোল -->
-    <div class="controls">
-      <button type="button" id="replayBtn" class="btn btn-primary">
-        অ্যানিমেশন রিপ্লে
-      </button>
-      <button type="button" id="toggleMotionBtn" class="btn btn-secondary">
-        পজ / প্লে
-      </button>
-    </div>
+  <main class="full-screen">
+    <div class="bg-wordmark" aria-hidden="true">ভুল</div>
+    <figure class="character-layer">
+      <img src="character.png" alt="character" class="character-img" />
+    </figure>
   </main>
-
-  <script>
-    const hookFrame = document.getElementById('hookFrame');
-    const bgWordmark = document.getElementById('bgWordmark');
-    const characterLayer = document.getElementById('characterLayer');
-    const replayBtn = document.getElementById('replayBtn');
-    const toggleMotionBtn = document.getElementById('toggleMotionBtn');
-
-    let isPaused = false;
-
-    function replayAnimation() {
-      isPaused = false;
-      hookFrame.classList.remove('paused');
-      toggleMotionBtn.textContent = 'পজ / প্লে';
-
-      bgWordmark.style.animation = 'none';
-      characterLayer.style.animation = 'none';
-
-      void bgWordmark.offsetWidth;
-      void characterLayer.offsetWidth;
-
-      bgWordmark.style.animation = '';
-      characterLayer.style.animation = '';
-    }
-
-    function togglePause() {
-      isPaused = !isPaused;
-      hookFrame.classList.toggle('paused', isPaused);
-      toggleMotionBtn.textContent = isPaused ? 'প্লে করুন' : 'পজ করুন';
-    }
-
-    hookFrame.addEventListener('mousemove', (event) => {
-      if (isPaused) return;
-
-      const rect = hookFrame.getBoundingClientRect();
-      const normX = (event.clientX - rect.left) / rect.width - 0.5;
-      const normY = (event.clientY - rect.top) / rect.height - 0.5;
-
-      const wordmarkShiftX = (-normX * 14).toFixed(1);
-      const wordmarkShiftY = (-normY * 10).toFixed(1);
-
-      bgWordmark.style.marginLeft = `${wordmarkShiftX}px`;
-      bgWordmark.style.marginTop = `${wordmarkShiftY}px`;
-    });
-
-    hookFrame.addEventListener('mouseleave', () => {
-      bgWordmark.style.marginLeft = '0px';
-      bgWordmark.style.marginTop = '0px';
-    });
-
-    replayBtn.addEventListener('click', replayAnimation);
-    toggleMotionBtn.addEventListener('click', togglePause);
-  </script>
 </body>
-</html
+</html>
