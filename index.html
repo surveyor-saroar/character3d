@@ -3,13 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ভুল</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
+  <title>Character Frame</title>
   <style>
     * {
       box-sizing: border-box;
@@ -21,8 +15,6 @@
     body {
       width: 100%;
       height: 100%;
-      font-family: 'Hind Siliguri', sans-serif;
-      color: #18181b;
       overflow: hidden;
     }
 
@@ -48,28 +40,13 @@
       pointer-events: none;
     }
 
-    .bg-wordmark {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -52%);
-      z-index: 1;
-      font-size: clamp(3.09rem, 13.5vw, 7.59rem);
-      font-weight: 700;
-      line-height: 0.95;
-      color: rgba(243, 198, 204, 0.16);
-      -webkit-text-stroke: 2px rgba(244, 114, 182, 0.36);
-      user-select: none;
-      pointer-events: none;
-    }
-
     .character-layer {
       position: absolute;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 2;
-      height: 51%;
+      z-index: 1;
+      height: 64%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -87,7 +64,6 @@
 <body>
   <main class="full-screen">
     <canvas id="bgStyleCanvas" class="bg-style-canvas" aria-hidden="true"></canvas>
-    <div class="bg-wordmark" aria-hidden="true">ভুল</div>
     <figure class="character-layer">
       <img src="character.png" alt="character" class="character-img" />
     </figure>
